@@ -2,115 +2,98 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 body{
-  height:100vh;
+  background: linear-gradient(120deg, #ffe6f0, #ffffff);
   overflow:hidden;
-  background:linear-gradient(135deg,#ffd6e8,#fff);
-  text-align:center;
 }
 
-/* 💗 HEARTS */
-.hearts::before{
-  content:"💗 💕 💖 💗 💕";
-  position:absolute;
-  width:100%;
-  animation:hearts 8s linear infinite;
-  font-size:24px;
+/* HIDDEN SYSTEM */
+.hidden{
+  display:none !important;
 }
 
-@keyframes hearts{
-  from{transform:translateY(100vh);}
-  to{transform:translateY(-20vh);}
-}
-
-/* INTRO */
-.intro{
-  height:100vh;
+.screen{
+  min-height:100vh;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:15px;
+  align-items:center;
+  text-align:center;
+  padding:20px;
 }
 
+/* DARK LIGHT */
+#dark{
+  position:fixed;
+  inset:0;
+  background:black;
+  z-index:999;
+  transition:1.5s;
+}
+
+.light-on{
+  background:transparent;
+  pointer-events:none;
+}
+
+/* FADE TEXT */
 .fade{
-  opacity:0;
-  animation:fade 2s forwards;
+  animation:fade 2s infinite alternate;
 }
 
-.delay{animation-delay:1s;}
-.delay2{animation-delay:2s;}
+@keyframes fade{
+  from{opacity:0.4;}
+  to{opacity:1;}
+}
 
-@keyframes fade{to{opacity:1;}}
-
-.btns button{
-  padding:12px 24px;
+/* BUTTONS */
+button{
+  padding:12px 28px;
   margin:10px;
   border:none;
-  border-radius:25px;
-  background:#ff8fb1;
+  border-radius:30px;
+  background:#ff69b4;
   color:white;
-  font-size:1rem;
+  font-size:16px;
   cursor:pointer;
 }
 
-/* MAIN */
-.hidden{display:none;}
-
-.lights{
-  height:100px;
-  background:repeating-linear-gradient(
-    90deg,#ffccdd 0 20px,transparent 20px 40px
-  );
-  filter:blur(6px);
-}
-
+/* BANNER */
 .banner{
-  width:80%;
-  margin-top:10px;
+  width:90%;
+  max-width:400px;
+  margin-bottom:20px;
 }
 
-.container{
-  margin-top:30px;
+/* BALLOONS */
+.balloons img{
+  width:70px;
+  position:absolute;
+  bottom:-100px;
+  animation:fly 8s linear infinite;
 }
 
+.balloons img:nth-child(1){ left:20%; }
+.balloons img:nth-child(2){ left:50%; animation-duration:9s; }
+.balloons img:nth-child(3){ left:75%; animation-duration:7s; }
+
+@keyframes fly{
+  to{ transform:translateY(-120vh); }
+}
+
+/* CAKE */
 .cake{
-  width:220px;
-  margin:20px 0;
+  width:200px;
+  margin:20px;
+  cursor:pointer;
 }
 
-.balloon{
-  position:absolute;
-  bottom:-150px;
-  width:60px;
-  animation:float 10s linear infinite;
-}
-
-.b1{left:15%;}
-.b2{left:45%; animation-delay:3s;}
-.b3{left:75%; animation-delay:5s;}
-
-@keyframes float{
-  to{transform:translateY(-120vh);}
-}
-
-/* FINAL */
-.final{
-  position:absolute;
-  inset:0;
-  background:#fff0f6;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-
-.final-box{
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  width:80%;
-  max-width:500px;
-  box-shadow:0 10px 30px rgba(0,0,0,.15);
+/* FINAL TEXT */
+.final-text{
+  max-width:650px;
+  font-size:18px;
+  line-height:1.6;
 }

@@ -3,68 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <title>Happy Birthday Srijana 🎉</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- 💗 Floating Hearts -->
-<div class="hearts"></div>
+<!-- DARK OVERLAY -->
+<div id="dark"></div>
 
-<!-- 🌸 INTRO SCREEN -->
-<div class="intro" id="intro">
-  <h1 class="fade">Today is your special day ✨</h1>
-  <p class="fade delay">Do you want to see what I made?</p>
+<!-- MUSIC -->
+<audio id="music" src="music.mp3" preload="auto"></audio>
 
-  <div class="btns fade delay2">
-    <button id="yesBtn">Yes 😊</button>
-    <button onclick="alert('Come on 😊 just click YES')">No 🙃</button>
-  </div>
+<!-- INTRO -->
+<div id="intro" class="screen">
+  <h1 class="fade">Tap to turn on the lights 💡</h1>
+  <button id="lightBtn">TURN ON</button>
 </div>
 
-<!-- 🎉 MAIN CONTENT -->
-<div class="main hidden" id="main">
-
-  <!-- Lights -->
-  <div class="lights"></div>
-
-  <!-- Banner -->
-  <img src="banner.png" class="banner">
-
-  <!-- Balloons -->
-  <img src="balloon.png" class="balloon b1">
-  <img src="balloon.png" class="balloon b2">
-  <img src="balloon.png" class="balloon b3">
-
-  <!-- Music -->
-  <audio id="music" src="music.mp3"></audio>
-
-  <div class="container">
-    <h2>Happy Birthday</h2>
-    <h1>Srijana 🌸</h1>
-
-    <img src="cake.png" class="cake">
-    <button id="cutBtn">Cut the Cake 🎂</button>
-  </div>
+<!-- QUESTION -->
+<div id="question" class="screen hidden">
+  <h2>Today is your special day ✨</h2>
+  <p>Do you want to see what I made?</p>
+  <button id="yesBtn">YES</button>
+  <button id="noBtn">NO</button>
 </div>
 
-<!-- 💌 FINAL MESSAGE -->
-<div class="final hidden" id="final">
-  <div class="final-box">
-    <h3>Warm Wishes for You, Srijana 🌷</h3>
-    <p>
-      May this birthday bring you calm happiness, good health,
-      and the strength to walk confidently towards everything
-      you wish to achieve.
-      <br><br>
-      May your days be filled with positivity, your efforts
-      rewarded with success, and your heart always stay light
-      and hopeful.
-      <br><br>
-      🌼 Wishing you a beautiful year ahead 🌼
-    </p>
+<!-- MAIN -->
+<div id="main" class="screen hidden">
+  <img src="banner.png" class="banner" alt="Happy Birthday">
+
+  <div class="balloons">
+    <img src="balloon.png" alt="">
+    <img src="balloon.png" alt="">
+    <img src="balloon.png" alt="">
   </div>
+
+  <h1>🎂 Happy Birthday Srijana 🎂</h1>
+
+  <img src="cake.png" class="cake" id="cake" alt="Cake">
+
+  <p class="tap">Tap the cake to cut 🎉</p>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="screen hidden">
+  <h1>🌸 Warm Birthday Wishes 🌸</h1>
+  <p class="final-text">
+    May this birthday bring you good health, happiness,
+    confidence and success in every step of your life.
+    <br><br>
+    May you always stay positive, grounded and strong,
+    and keep moving forward with calmness and clarity.
+    <br><br>
+    Wishing you a peaceful, joyful and truly special birthday 🎉
+  </p>
 </div>
 
 <script src="script.js"></script>
